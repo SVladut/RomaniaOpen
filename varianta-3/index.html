@@ -8,12 +8,13 @@
     <title>SKIF Romania Open 2027 | Timișoara</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <header class="hero" id="top">
+  <body id="top">
+    <a class="skip-link" href="#content" data-i18n="skipLink">Sari la conținut</a>
+    <header class="topbar">
       <nav class="nav shell" aria-label="Navigare principală" data-i18n-aria="navLabel">
         <a class="brand" href="#top" aria-label="SKIF Romania Open 2027">
-          <img class="brand-logo" src="assets/skif-logo.png" alt="" />
-          <span>ROMANIA OPEN</span>
+          <img class="brand-logo" src="assets/skif-nav.png" width="48" height="48" alt="" />
+          <span>ROMANIA OPEN <small>SKIF · 2027</small></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span><span class="sr-only" data-i18n="menuLabel">Meniu</span>
@@ -22,7 +23,9 @@
           <a href="#program" data-i18n="navProgram">Program</a>
           <a href="#categories" data-i18n="navCategories">Categorii</a>
           <a href="#fees" data-i18n="navFees">Taxe</a>
+          <a href="#services" data-i18n="navAccommodation">Cazare</a>
           <a href="#location" data-i18n="navLocation">Locație</a>
+          <a class="nav-mobile-cta" href="#registration" data-i18n="navCta">Confirmă participarea</a>
         </div>
         <div class="nav-actions">
           <div class="language-switcher">
@@ -43,11 +46,30 @@
           <a class="nav-cta" href="#registration" data-i18n="navCta">Confirmă participarea</a>
         </div>
       </nav>
+    </header>
 
+    <main id="content" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content shell">
+        <div class="hero-art">
+          <img class="hero-poster" src="assets/afis-portret.jpg" width="1080" height="1432" fetchpriority="high" alt="Manabu Murakami · SKIF Romania Open 2027" />
+          <img class="hero-poster-edge" src="assets/afis-contur-dreapta.jpg" width="78" height="180" alt="" />
+        </div>
+        <div class="countdown">
+          <div class="countdown-heading">
+            <span id="clock-label" data-i18n="firstSeminar">Primul seminar</span>
+            <time datetime="2027-04-02T17:00:00+03:00">2 apr. 2027, 17:00</time>
+          </div>
+          <div class="countdown-values" role="timer" aria-labelledby="clock-label" hidden>
+            <div><b data-unit="days"></b><span data-i18n="days">Zile</span></div>
+            <div><b data-unit="hours"></b><span data-i18n="hours">Ore</span></div>
+            <div><b data-unit="minutes"></b><span data-i18n="minutes">Minute</span></div>
+            <div><b data-unit="seconds"></b><span data-i18n="seconds">Secunde</span></div>
+          </div>
+        </div>
         <div class="hero-copy">
           <p class="eyebrow"><span></span><b data-i18n="eyebrow">Timișoara, România</b></p>
-          <h1><span data-i18n="heroTitleTop">Three days.</span><strong data-i18n="heroTitleBottom">One Way.</strong></h1>
+          <h1 id="hero-title"><span data-i18n="heroTitleTop">Three days.</span><strong data-i18n="heroTitleBottom">One Way.</strong></h1>
           <p class="motto">ONE SPIRIT / ONE SHOTOKAN</p>
           <p class="hero-intro" data-i18n="heroIntro">Se reunesc generații, națiuni și tradiții într-o sărbătoare internațională a karate-ului Shotokan.</p>
           <div class="hero-actions">
@@ -55,19 +77,9 @@
             <a class="button button-ghost" href="assets/SKIF_ROMANIA_OPEN_2027_invitation.pdf" target="_blank" rel="noreferrer" data-i18n="heroPdf">Deschide invitația PDF</a>
           </div>
         </div>
-        <aside class="date-card" aria-label="Datele principale ale evenimentului" data-i18n-aria="dateCardLabel">
-          <div class="date-card-top"><span data-i18n="april">APRILIE</span><strong>2027</strong></div>
-          <div class="date-list">
-            <div><b>02</b><span data-i18n="seminar">Seminar</span></div>
-            <div class="featured"><b>03</b><span data-i18n="competition">Competiție</span></div>
-            <div><b>04</b><span data-i18n="seminarExam">Seminar + examene</span></div>
-          </div>
-        </aside>
       </div>
-      <div class="hero-scroll shell"><span></span><small data-i18n="scrollLabel">DERULEAZĂ PENTRU DETALII</small></div>
-    </header>
+      </section>
 
-    <main>
       <section class="date-band" aria-label="Zilele evenimentului">
         <div class="shell date-band-grid">
           <div><span class="day-number">02</span><p><small data-i18n="april">APRILIE</small><b data-i18n="internationalSeminar">Seminar internațional</b></p></div>
@@ -127,61 +139,176 @@
             <h2 data-i18n="categoriesTitle">Categorii &amp; discipline</h2>
           </div>
           <div class="category-grid">
-            <article><span>01</span><div><h3 data-i18n="kids">KIDS</h3><p data-i18n="kidsAge">până la 7 ani</p><b>Kihon · Kata</b></div></article>
-            <article><span>02</span><div><h3 data-i18n="juniors">CHILDREN / CADETS / JUNIORS</h3><p data-i18n="juniorsAge">7 – 17 ani</p><b>Kata · Kumite · Yakusoku</b></div></article>
-            <article><span>03</span><div><h3 data-i18n="seniors">SENIORS</h3><p data-i18n="seniorsAge">18 – 39 ani</p><b>Kata · Kumite · Yakusoku</b></div></article>
-            <article><span>04</span><div><h3 data-i18n="masters">MASTERS</h3><p data-i18n="mastersAge">40+ ani</p><b>Kata · Kumite · Yakusoku</b></div></article>
+            <article><h3 data-i18n="kids">KIDS</h3><p data-i18n="kidsAge">până la 7 ani</p><b>Kihon · Kata</b></article>
+            <article><h3 data-i18n="juniors">CHILDREN / CADETS / JUNIORS</h3><p data-i18n="juniorsAge">7 – 17 ani</p><b>Kata · Kumite · Yakusoku</b></article>
+            <article><h3 data-i18n="seniors">SENIORS</h3><p data-i18n="seniorsAge">18 – 39 ani</p><b>Kata · Kumite · Yakusoku</b></article>
+            <article><h3 data-i18n="masters">MASTERS</h3><p data-i18n="mastersAge">40+ ani</p><b>Kata · Kumite · Yakusoku</b></article>
           </div>
           <p class="category-note" data-i18n="categoryNote">Probe Open Kata și Open Kumite sunt disponibile pentru cadeți, juniori și seniori.</p>
         </div>
       </section>
 
-      <section class="section fees-section" id="fees">
-        <div class="shell fees-layout">
-          <div class="fees-intro">
-            <p class="kicker" data-i18n="feesKicker">Informații de participare</p>
-            <h2 data-i18n="feesTitle">Taxe &amp; facilități</h2>
-            <p data-i18n="feesIntro">Planifică participarea la competiție și seminarul internațional.</p>
-            <a class="text-link" href="assets/SKIF_ROMANIA_OPEN_2027_invitation.pdf" target="_blank" rel="noreferrer"><span data-i18n="fullInvitation">Vezi invitația integrală</span> ↗</a>
+      <section class="section fees-section" id="fees" aria-labelledby="fees-title">
+        <div class="shell">
+          <div class="fees-header">
+            <div class="section-heading">
+              <p class="kicker" data-i18n="feesKicker">Informații de participare</p>
+              <h2 id="fees-title" data-i18n="feesTitle">Taxe &amp; facilități</h2>
+              <p class="fees-intro" data-i18n="feesIntro">Planifică participarea la competiție și seminarul internațional.</p>
+            </div>
+            <a class="button fees-invitation" href="assets/SKIF_ROMANIA_OPEN_2027_invitation.pdf" target="_blank" rel="noreferrer">
+              <span data-i18n="fullInvitation">Vezi invitația integrală</span><span aria-hidden="true">↗</span>
+            </a>
           </div>
-          <div class="fees-grid">
-            <article><p data-i18n="firstEvent">Primul eveniment individual</p><strong>25 EUR</strong></article>
-            <article><p data-i18n="secondEvent">Al doilea eveniment individual</p><strong>10 EUR</strong></article>
-            <article><p data-i18n="thirdEvent">Al treilea eveniment individual</p><strong>5 EUR</strong></article>
-            <article><p data-i18n="teamEvents">Kata / Kumite pe echipe</p><strong>20 EUR</strong><small data-i18n="perMember">per membru</small></article>
-            <article><p data-i18n="yakusoku">Yakusoku</p><strong>40 EUR</strong><small data-i18n="perTeam">per echipă</small></article>
-            <article><p data-i18n="openEvents">Open Kata / Open Kumite</p><strong>25 EUR</strong><small data-i18n="perEvent">per probă</small></article>
+
+          <div class="competition-fees">
+            <h3 data-i18n="competitionFees">Taxe de competiție</h3>
+            <p class="fee-limit" data-i18n="individualLimit">Maximum două probe individuale per sportiv.</p>
+            <div class="fees-columns">
+            <dl class="fees-grid">
+              <div><dt data-i18n="firstEvent">Prima probă individuală</dt><dd class="fee-amount">25 <span>EUR</span></dd></div>
+              <div><dt data-i18n="secondEvent">A doua probă individuală</dt><dd class="fee-amount">10 <span>EUR</span></dd></div>
+            </dl>
+            <dl class="fees-grid">
+              <div>
+                <dt><span data-i18n="teamEvents">Kata / Kumite pe echipe</span><small data-i18n="perMember">per membru</small></dt>
+                <dd class="fee-amount">20 <span>EUR</span></dd>
+              </div>
+              <div>
+                <dt><span data-i18n="yakusoku">Yakusoku</span><small data-i18n="perTeam">per echipă</small></dt>
+                <dd class="fee-amount">40 <span>EUR</span></dd>
+              </div>
+              <div>
+                <dt><span data-i18n="openEvents">Open Kata / Open Kumite</span><small data-i18n="perEvent">per probă</small></dt>
+                <dd class="fee-amount">25 <span>EUR</span></dd>
+              </div>
+            </dl>
+            </div>
           </div>
-        </div>
-        <div class="shell extras-grid">
-          <article><span data-i18n="seminarFees">SEMINAR</span><b>25 EUR</b><p data-i18n="oneSession">o sesiune</p><hr /><b>40 EUR</b><p data-i18n="bothSessions">ambele sesiuni</p></article>
-          <article><span data-i18n="party">SAYONARA PARTY</span><b>25 EUR</b><p data-i18n="partyNote">per persoană · un bilet gratuit per țară</p></article>
-          <article><span data-i18n="shirt">TRICOU PERSONALIZAT</span><b>20 EUR</b><p data-i18n="shirtNote">precomandă până la 1 martie 2027</p></article>
-          <article><span data-i18n="book">CARTEA EVENIMENTULUI</span><b>20 EUR</b><p>“Way to the Truth – The Modern Samurai”</p></article>
+
+          <div class="fees-extras">
+            <h3 data-i18n="seminarExtras">Seminar și opțiuni</h3>
+            <div class="extras-grid">
+              <article class="seminar-fee">
+                <h4 data-i18n="seminarFees">SEMINAR</h4>
+                <dl>
+                  <div><dt data-i18n="oneSession">o sesiune</dt><dd class="fee-amount">25 <span>EUR</span></dd></div>
+                  <div><dt data-i18n="bothSessions">ambele sesiuni</dt><dd class="fee-amount">40 <span>EUR</span></dd></div>
+                </dl>
+              </article>
+              <article>
+                <h4 data-i18n="party">SAYONARA PARTY</h4>
+                <p class="fee-amount">25 <span>EUR</span></p>
+                <p class="fee-note" data-i18n="partyNote">per persoană · un bilet gratuit per țară</p>
+              </article>
+              <article>
+                <h4 data-i18n="shirt">TRICOU PERSONALIZAT</h4>
+                <p class="fee-amount">20 <span>EUR</span></p>
+                <p class="fee-note" data-i18n="shirtNote">precomandă până la 1 martie 2027</p>
+              </article>
+              <article>
+                <h4 data-i18n="book">CARTEA EVENIMENTULUI</h4>
+                <p class="fee-amount">20 <span>EUR</span></p>
+                <p class="fee-note">“Way to the Truth – The Modern Samurai”</p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="services-section" id="services">
+      <section class="section services-section" id="services" aria-labelledby="services-title">
         <div class="shell">
           <div class="section-heading">
-            <p class="kicker" data-i18n="servicesKicker">O experiență fără griji</p>
-            <h2 data-i18n="servicesTitle">Transport &amp; cazare</h2>
+            <h2 id="services-title" data-i18n="servicesTitle">Cazare &amp; transport</h2>
           </div>
+
+          <section class="offers" aria-labelledby="offers-title">
+            <div class="travel-heading">
+              <div>
+                <h3 id="offers-title" data-i18n="offersTitle">Oferte speciale negociate de organizatori</h3>
+                <p data-i18n="offerRatesNote">Organizatorii confirmă disponibilitatea, moneda și condițiile fiecărui tarif.</p>
+              </div>
+              <a class="button button-outline" data-contact="accommodationMessage" href="https://wa.me/40722998322" target="_blank" rel="noreferrer"><span data-i18n="askAccommodation">Întreabă pe WhatsApp</span><span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="offers-grid">
+              <article class="offer-card">
+                <p class="offer-meta"><span data-i18n="hotel">Hotel</span> · Giroc</p>
+                <h4>Hotel Trio Giroc</h4>
+                <dl><div><dt data-i18n="bedBreakfast">Cazare cu mic dejun</dt><dd>180</dd></div><div><dt data-i18n="fullBoard">Pensiune completă</dt><dd>250</dd></div></dl>
+              </article>
+              <article class="offer-card">
+                <p class="offer-meta"><span data-i18n="guesthouse">Pensiune</span> · Giroc</p>
+                <h4>Ivu &amp; Raul Giroc</h4>
+                <dl><div><dt data-i18n="bedBreakfast">Cazare cu mic dejun</dt><dd>130</dd></div><div><dt data-i18n="singleRoom">Cameră single</dt><dd>170</dd></div></dl>
+              </article>
+              <article class="offer-card">
+                <p class="offer-meta"><span data-i18n="villa">Vilă</span> · Chișoda</p>
+                <h4>Vila Sara</h4>
+                <p class="offer-capacity"><b>12</b> <span data-i18n="places">locuri</span></p>
+                <dl><div><dt data-i18n="doubleRoom">Cameră dublă</dt><dd>180</dd></div><div><dt data-i18n="tripleRoom">Cameră triplă</dt><dd>200</dd></div></dl>
+              </article>
+              <article class="offer-card">
+                <p class="offer-meta"><span data-i18n="hotel">Hotel</span> · Timișoara</p>
+                <h4>Hotel Arizona</h4>
+                <dl><div><dt data-i18n="bedBreakfast">Cazare cu mic dejun</dt><dd>135</dd></div><div><dt data-i18n="fullBoard">Pensiune completă</dt><dd>230</dd></div></dl>
+              </article>
+              <article class="offer-card">
+                <p class="offer-meta"><span data-i18n="hotel">Hotel</span> · Timișoara</p>
+                <h4>Hotel Alexandra</h4>
+                <p class="offer-request" data-i18n="rateOnRequest">Tarif la cerere</p>
+              </article>
+              <article class="offer-card">
+                <p class="offer-meta" data-i18n="villa">Vilă</p>
+                <h4>Vila Magnolia</h4>
+                <p class="offer-capacity"><b>8</b> <span data-i18n="places">locuri</span></p>
+                <p class="offer-request" data-i18n="rateOnRequest">Tarif la cerere</p>
+              </article>
+            </div>
+            <details class="offer-terms">
+              <summary data-i18n="offerTerms">Condițiile ofertelor</summary>
+              <ul>
+                <li data-i18n="offerTermStaff">Același tarif se aplică atât copiilor, cât și adulților din staff.</li>
+                <li data-i18n="offerTermRooms">Tariful este independent de tipul camerei (dublă sau apartament).</li>
+                <li data-i18n="offerTermMenus">Meniurile vor fi stabilite în prealabil împreună cu reprezentanții clubului.</li>
+                <li data-i18n="offerTermStay">Cazarea și mesele se oferă pe întreaga perioadă a șederii, conform programului stabilit.</li>
+              </ul>
+            </details>
+          </section>
+
+          <section class="stay-search" aria-labelledby="stay-search-title">
+            <div class="travel-heading">
+              <div>
+                <h3 id="stay-search-title" data-i18n="staySearchTitle">Cazări în apropierea sălii</h3>
+                <p data-i18n="staySearchIntro">Compară pe hartă opțiunile disponibile pentru weekendul 2–4 aprilie 2027.</p>
+              </div>
+            </div>
+            <div class="stay-map">
+              <iframe title="Harta cazărilor din Timișoara" width="1100" height="540" loading="lazy" data-i18n-title="stayMapTitle" src="https://www.stay22.com/embed/gm?address=Calea+Ghirodei+32%2C+Timisoara%2C+Romania&amp;checkin=2027-04-02&amp;checkout=2027-04-04&amp;adults=2&amp;rooms=1&amp;currency=RON&amp;hotelsapi=booking&amp;zoom=13&amp;viewmode=all&amp;listviewexpand=true&amp;scroll=disabled&amp;maincolor=8f302b&amp;title=null"></iframe>
+              <div class="stay-map-links">
+                <a class="stay-map-external" href="https://www.stay22.com/embed/gm?address=Calea+Ghirodei+32%2C+Timisoara%2C+Romania&amp;checkin=2027-04-02&amp;checkout=2027-04-04&amp;adults=2&amp;rooms=1&amp;currency=RON&amp;hotelsapi=booking&amp;zoom=13&amp;viewmode=all&amp;listviewexpand=true" target="_blank" rel="noreferrer"><span data-i18n="openStayMap">Deschide harta Stay22</span> <span aria-hidden="true">↗</span></a>
+                <div class="provider-links">
+                  <a href="https://www.booking.com/searchresults.html?ss=Timi%C8%99oara%2C+Rom%C3%A2nia&amp;checkin=2027-04-02&amp;checkout=2027-04-04&amp;group_adults=2&amp;no_rooms=1" target="_blank" rel="noreferrer">Booking.com <span aria-hidden="true">↗</span></a>
+                  <a href="https://www.airbnb.com/s/Timisoara--Romania/homes?checkin=2027-04-02&amp;checkout=2027-04-04&amp;adults=2" target="_blank" rel="noreferrer">Airbnb <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <div class="services-grid">
-            <article><span>01</span><h3 data-i18n="transportTitle">Transport</h3><p data-i18n="transportText">Transport gratuit pentru delegațiile internaționale, dacă este necesar, între cazare și locul competiției.</p></article>
-            <article><span>02</span><h3 data-i18n="accommodationTitle">Cazare</h3><p data-i18n="accommodationText">Sprijin pentru rezervare și pachete speciale. Delegațiile cu peste cinci participanți beneficiază de o noapte gratuită cu mic dejun pentru șeful delegației și un arbitru internațional recunoscut SKIF Europe.</p></article>
+            <article><h3 data-i18n="transportTitle">Transport</h3><p data-i18n="transportText">Transport gratuit pentru delegațiile internaționale, dacă este necesar, între cazare și locul competiției.</p></article>
+            <article><h3 data-i18n="accommodationTitle">Sprijin pentru delegații</h3><p data-i18n="accommodationText">Sprijin pentru rezervare și pachete speciale. Delegațiile cu peste cinci participanți beneficiază de o noapte gratuită cu mic dejun pentru șeful delegației și un arbitru internațional recunoscut SKIF Europe.</p></article>
           </div>
         </div>
       </section>
 
       <section class="location-section" id="location">
-        <div class="location-image" role="img" aria-label="Timișoara și afișul SKIF Romania Open 2027" data-i18n-aria="locationImageLabel"></div>
+        <div class="location-image" role="img" aria-label="Baza sportivă nr. 4 a Universității Politehnica Timișoara" data-i18n-aria="locationImageLabel"></div>
         <div class="location-copy">
           <p class="kicker" data-i18n="locationKicker">Locația competiției</p>
           <h2 data-i18n="venueTitle">Universitatea Politehnică Timișoara</h2>
           <p class="venue-name">UPT Sports Base No. 4</p>
-          <p>Aleea Ghiroda nr. 32 · Timișoara</p>
-          <a class="button button-primary" href="https://maps.google.com/?q=UPT+Sports+Base+No.+4+Aleea+Ghiroda+32+Timisoara" target="_blank" rel="noreferrer" data-i18n="openMaps">Deschide în Google Maps</a>
+          <p class="venue-address">Calea Ghirodei nr. 32 · Timișoara</p>
+          <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Baza+Sportiv%C4%83+UPT+4%2C+Calea+Ghirodei+32%2C+Timi%C8%99oara" target="_blank" rel="noreferrer" data-i18n="openMaps">Deschide în Google Maps</a>
         </div>
       </section>
 
@@ -190,7 +317,7 @@
           <div><p class="kicker" data-i18n="registrationKicker">Înregistrare</p><h2 data-i18n="registrationTitle">Ne vedem la Timișoara.</h2></div>
           <div class="registration-action">
             <p data-i18n="registrationText">Confirmă participarea prin WhatsApp până la 25 februarie 2027 pentru a primi linkul de înregistrare.</p>
-            <a class="button button-whatsapp" href="https://wa.me/40722998322" target="_blank" rel="noreferrer" data-i18n="confirmWhatsApp">Confirmă pe WhatsApp</a>
+            <a class="button button-whatsapp" data-contact="contactMessage" href="https://wa.me/40722998322" target="_blank" rel="noreferrer" data-i18n="confirmWhatsApp">Confirmă pe WhatsApp</a>
             <small>+40 722 998 322 · Catalin Bucur</small>
           </div>
         </div>

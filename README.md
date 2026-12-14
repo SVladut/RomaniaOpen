@@ -1,6 +1,6 @@
 # SKIF Romania Open 2027
 
-Static event presentation for SKIF Romania Open 2027.
+Static event presentation for SKIF Romania Open 2027. The site source is in `varianta-3/`.
 
 ## Local preview
 
@@ -13,7 +13,7 @@ Open `http://localhost:3000`.
 ## GitHub Pages
 
 The site is published at https://svladut.github.io/RomaniaOpen/.
-GitHub Pages serves the repository root from the `main` branch.
+GitHub Pages serves the repository root from the `main` branch. The root entry page forwards visitors to `varianta-3/`.
 
 ## Render deployment
 
