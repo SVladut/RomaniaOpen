@@ -280,7 +280,7 @@ button { font: inherit; }
 .services-grid p { max-width: 500px; margin: 0; color: var(--muted); font-size: 14px; }
 
 .location-section { min-height: 400px; display: grid; grid-template-columns: 1.08fr 1fr; color: white; background: var(--navy); }
-.location-image { min-height: 360px; background: #213647 url("assets/sala-upt.jpg") center / cover no-repeat; }
+.location-image { min-height: 360px; background: #213647 url("assets/poza sala.webp") center / cover no-repeat; }
 .location-copy { align-self: center; padding: clamp(30px, 6vw, 84px); }
 .location-copy .kicker { color: var(--gold); }
 .location-copy h2 { font-size: clamp(35px, 4.5vw, 58px); }
