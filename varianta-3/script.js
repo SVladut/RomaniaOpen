@@ -5,7 +5,7 @@ const languageMenu = document.querySelector(".language-menu");
 const languageCode = document.querySelector(".language-code");
 const contactLinks = document.querySelectorAll("[data-contact]");
 const stayMap = document.querySelector(".stay-map iframe");
-const stayMapExternal = document.querySelector(".stay-map-external");
+const expandStayListOnLoad = !window.matchMedia("(max-width: 680px), (hover: none) and (pointer: coarse)").matches;
 const stayCurrencyByLanguage = { ro: "RON", en: "EUR", hu: "HUF", sl: "EUR", sk: "EUR", de: "EUR", fr: "EUR" };
 const clockTime = document.querySelector(".countdown time");
 const seminarStart = new Date(clockTime.dateTime);
@@ -92,7 +92,6 @@ const translations = {
     staySearchTitle:"Cazări în apropierea sălii",
     staySearchIntro:"Compară pe hartă opțiunile disponibile pentru weekendul 2–4 aprilie 2027.",
     stayMapTitle:"Harta cazărilor din Timișoara",
-    openStayMap:"Deschide harta Stay22",
     accommodationMessage:"Bună ziua! Aș dori detalii despre ofertele de cazare pentru SKIF Romania Open 2027.",
   },
   en: {
@@ -155,7 +154,6 @@ const translations = {
     staySearchTitle:"Stays near the venue",
     staySearchIntro:"Compare available stays for 2–4 April 2027 on the map.",
     stayMapTitle:"Accommodation map for Timișoara",
-    openStayMap:"Open the Stay22 map",
     accommodationMessage:"Hello! I’d like to know more about the accommodation offers for SKIF Romania Open 2027.",
   },
   hu: {
@@ -218,7 +216,6 @@ const translations = {
     staySearchTitle:"Szállások a sportcsarnok közelében",
     staySearchIntro:"Hasonlítsd össze a térképen a 2027. április 2–4. közötti lehetőségeket.",
     stayMapTitle:"Temesvári szállások térképe",
-    openStayMap:"Stay22 térkép megnyitása",
     accommodationMessage:"Jó napot! A SKIF Romania Open 2027 szállásajánlatairól szeretnék érdeklődni.",
   },
   sl: {
@@ -281,7 +278,6 @@ const translations = {
     staySearchTitle:"Namestitve v bližini dvorane",
     staySearchIntro:"Na zemljevidu primerjajte možnosti za 2.–4. april 2027.",
     stayMapTitle:"Zemljevid namestitev v Temišvaru",
-    openStayMap:"Odprite zemljevid Stay22",
     accommodationMessage:"Pozdravljeni! Zanimajo me ponudbe namestitve za SKIF Romania Open 2027.",
   },
   sk: {
@@ -344,7 +340,6 @@ const translations = {
     staySearchTitle:"Ubytovanie v blízkosti haly",
     staySearchIntro:"Porovnajte na mape dostupné možnosti na 2. – 4. apríla 2027.",
     stayMapTitle:"Mapa ubytovania v Temešvári",
-    openStayMap:"Otvoriť mapu Stay22",
     accommodationMessage:"Dobrý deň! Chceli by sme sa informovať o ponukách ubytovania pre SKIF Romania Open 2027.",
   },
   de: {
@@ -407,7 +402,6 @@ const translations = {
     staySearchTitle:"Unterkünfte in Hallennähe",
     staySearchIntro:"Vergleichen Sie auf der Karte verfügbare Unterkünfte für den 2.–4. April 2027.",
     stayMapTitle:"Karte der Unterkünfte in Timișoara",
-    openStayMap:"Stay22-Karte öffnen",
     accommodationMessage:"Guten Tag! Ich interessiere mich für die Unterkunftsangebote für die SKIF Romania Open 2027.",
   },
   fr: {
@@ -470,7 +464,6 @@ const translations = {
     staySearchTitle:"Hébergements près du lieu de compétition",
     staySearchIntro:"Comparez sur la carte les hébergements disponibles du 2 au 4 avril 2027.",
     stayMapTitle:"Carte des hébergements à Timișoara",
-    openStayMap:"Ouvrir la carte Stay22",
     accommodationMessage:"Bonjour ! Je souhaiterais en savoir plus sur les offres d’hébergement pour le SKIF Romania Open 2027.",
   }
 };
@@ -504,13 +497,10 @@ function setLanguage(lang) {
     url.searchParams.set("text", dictionary[link.dataset.contact]);
     link.href = url;
   });
-  const stayCurrency = stayCurrencyByLanguage[lang];
-  for (const [element, attribute] of [[stayMap, "src"], [stayMapExternal, "href"]]) {
-    const url = new URL(element[attribute]);
-    if (url.searchParams.get("currency") === stayCurrency) continue;
-    url.searchParams.set("currency", stayCurrency);
-    element[attribute] = url.href;
-  }
+  const stayMapUrl = new URL(stayMap.src);
+  stayMapUrl.searchParams.set("currency", stayCurrencyByLanguage[lang]);
+  if (expandStayListOnLoad) stayMapUrl.searchParams.set("listviewexpand", "true");
+  if (stayMap.src !== stayMapUrl.href) stayMap.src = stayMapUrl.href;
   try { localStorage.setItem("skif-language", lang); } catch (_) {}
 }
 

@@ -274,11 +274,6 @@ button { font: inherit; }
 .stay-search { margin-block: clamp(34px, 6vw, 70px); }
 .stay-map { border: 1px solid var(--line); background: var(--cream); }
 .stay-map iframe { display: block; width: 100%; height: clamp(440px, 58vw, 570px); border: 0; background: #e8e9df; }
-.stay-map-links, .provider-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-.stay-map-links { justify-content: space-between; padding: 9px clamp(12px, 2.5vw, 24px); border-top: 1px solid var(--line); }
-.stay-map-links a { display: inline-flex; min-height: 38px; align-items: center; gap: 6px; color: var(--red-dark); font-size: 13px; font-weight: 750; }
-.stay-map-links a:hover { text-decoration: underline; }
-.stay-map-links .stay-map-external { color: var(--ink); }
 .services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .services-grid article { padding: clamp(16px, 3vw, 30px); border: 1px solid var(--line); background: var(--cream); }
 .services-grid h3 { margin: 0 0 7px; font: 700 clamp(23px, 2.3vw, 30px)/1.1 var(--display); letter-spacing: -.035em; }
