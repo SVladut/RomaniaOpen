@@ -3,10 +3,12 @@ const navLinks = document.querySelector(".nav-links");
 const languageButton = document.querySelector(".language-button");
 const languageMenu = document.querySelector(".language-menu");
 const languageCode = document.querySelector(".language-code");
+const languageFlag = languageButton.querySelector(".language-flag");
+const languageOptions = [...languageMenu.querySelectorAll("[data-lang]")];
 const contactLinks = document.querySelectorAll("[data-contact]");
 const stayMap = document.querySelector(".stay-map iframe");
 const expandStayListOnLoad = !window.matchMedia("(max-width: 680px), (hover: none) and (pointer: coarse)").matches;
-const stayCurrencyByLanguage = { ro: "RON", en: "EUR", hu: "HUF", sl: "EUR", sk: "EUR", de: "EUR", fr: "EUR" };
+const stayCurrencyByLanguage = { ro: "RON", hu: "HUF" };
 const clockTime = document.querySelector(".countdown time");
 const seminarStart = new Date(clockTime.dateTime);
 const clockLabel = document.getElementById("clock-label");
@@ -32,10 +34,11 @@ function closeLanguageMenu() {
 navLinks?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeNavigation));
 
 const translations = {
+  ...additionalTranslations,
   ro: {
     pageTitle:"SKIF Romania Open 2027 | Timișoara",
     description:"SKIF Romania Open 2027 — Three days. One Way. 2–4 aprilie, Timișoara.",
-    navLabel:"Navigare principală",navProgram:"Program",navCategories:"Categorii",navFees:"Taxe",navLocation:"Locație",
+    navLabel:"Navigare principală",navProgram:"Program",navCategories:"Categorii",navFees:"Taxe",navLocation:"Locații",
     navCta:"Confirmă participarea",menuLabel:"Meniu",languageLabel:"Selectează limba",languageListLabel:"Selectează limba",
     locationImageLabel:"Baza sportivă nr. 4 a Universității Politehnica Timișoara",
     eyebrow:"Timișoara, România",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -47,7 +50,7 @@ const translations = {
     dayOne:"ZIUA I · SEMINAR",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"ZIUA II · COMPETIȚIE",competitionText:"Toate categoriile de vârstă. Kihon, Kata, Kumite, Yakusoku și probe Open.",
     viewDisciplines:"Vezi disciplinele",dayThree:"ZIUA III · SEMINAR & EXAMEN",
-    finalDayTitle:"Antrenament și promovări",photoSession:"Ședință foto",danExam:"Examen SKIF DAN",fromTime:"din 12:30",
+    finalDayTitle:"Antrenament și examen",photoSession:"Ședință foto",danExam:"Examen SKIF DAN",fromTime:"din 12:30",
     categoriesKicker:"Participare pentru toate vârstele",categoriesTitle:"Categorii & discipline",
     kids:"KIDS",kidsAge:"până la 7 ani",juniors:"CHILDREN / CADETS / JUNIORS",
     juniorsAge:"7 – 17 ani",seniors:"SENIORS",seniorsAge:"18 – 39 ani",masters:"MASTERS",mastersAge:"40+ ani",
@@ -65,6 +68,7 @@ const translations = {
     transportTitle:"Transport",transportText:"Transport gratuit pentru delegațiile internaționale, dacă este necesar, între cazare și locul competiției.",
     accommodationTitle:"Sprijin pentru delegații",accommodationText:"Sprijin pentru rezervare și pachete speciale. Delegațiile cu peste cinci participanți beneficiază de o noapte gratuită cu mic dejun pentru șeful delegației și un arbitru internațional recunoscut SKIF Europe.",
     locationKicker:"Locația competiției",venueTitle:"Universitatea Politehnică Timișoara",openMaps:"Deschide în Google Maps",
+    seminarVenueLink:"Stagiu tehnic · Giroc",seminarVenueKicker:"Stagiu tehnic cu Manabu Murakami",seminarVenueHall:"Sala de sport · Giroc",
     registrationKicker:"Înregistrare",registrationTitle:"Ne vedem la Timișoara.",
     registrationText:"Confirmă participarea prin WhatsApp până la 25 februarie 2027 pentru a primi linkul de înregistrare.",
     confirmWhatsApp:"Confirmă pe WhatsApp",contactMessage:"Bună! Dorim să confirmăm participarea la SKIF Romania Open 2027.",
@@ -97,7 +101,7 @@ const translations = {
   en: {
     pageTitle:"SKIF Romania Open 2027 | Timișoara",
     description:"SKIF Romania Open 2027 — Three days. One Way. 2–4 April, Timișoara.",
-    navLabel:"Main navigation",navProgram:"Schedule",navCategories:"Categories",navFees:"Fees",navLocation:"Venue",
+    navLabel:"Main navigation",navProgram:"Schedule",navCategories:"Categories",navFees:"Fees",navLocation:"Venues",
     navCta:"Confirm participation",menuLabel:"Menu",languageLabel:"Select language",languageListLabel:"Select language",
     locationImageLabel:"Politehnica University Timișoara Sports Base No. 4",
     eyebrow:"Timișoara, Romania",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -109,7 +113,7 @@ const translations = {
     dayOne:"DAY I · SEMINAR",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"DAY II · COMPETITION",competitionText:"All age categories. Kihon, Kata, Kumite, Yakusoku and Open events.",
     viewDisciplines:"Explore disciplines",dayThree:"DAY III · SEMINAR & EXAM",
-    finalDayTitle:"Training and grading",photoSession:"Photo session",danExam:"SKIF DAN examination",fromTime:"from 12:30",
+    finalDayTitle:"Training and examination",photoSession:"Photo session",danExam:"SKIF DAN examination",fromTime:"from 12:30",
     categoriesKicker:"Participation for every age",categoriesTitle:"Categories & disciplines",
     kids:"KIDS",kidsAge:"up to 7 years",juniors:"CHILDREN / CADETS / JUNIORS",
     juniorsAge:"7 – 17 years",seniors:"SENIORS",seniorsAge:"18 – 39 years",masters:"MASTERS",mastersAge:"40+ years",
@@ -127,6 +131,7 @@ const translations = {
     transportTitle:"Transport",transportText:"Complimentary transport is available for international delegations, if needed, between accommodation and the competition venue.",
     accommodationTitle:"Delegation support",accommodationText:"Support with bookings and special packages. Delegations with more than five participants receive one complimentary night with breakfast for the Head of Delegation and one international referee recognised by SKIF Europe.",
     locationKicker:"Competition venue",venueTitle:"Politehnica University of Timișoara",openMaps:"Open in Google Maps",
+    seminarVenueLink:"Technical seminar · Giroc",seminarVenueKicker:"Technical seminar with Manabu Murakami",seminarVenueHall:"Sports hall · Giroc",
     registrationKicker:"Registration",registrationTitle:"See you in Timișoara.",
     registrationText:"Confirm your participation via WhatsApp by 25 February 2027 to receive the registration link.",
     confirmWhatsApp:"Confirm on WhatsApp",contactMessage:"Hello! We would like to confirm our participation in SKIF Romania Open 2027.",
@@ -159,7 +164,7 @@ const translations = {
   hu: {
     pageTitle:"SKIF Romania Open 2027 | Temesvár",
     description:"SKIF Romania Open 2027 — Three days. One Way. Április 2–4., Temesvár.",
-    navLabel:"Fő navigáció",navProgram:"Program",navCategories:"Kategóriák",navFees:"Díjak",navLocation:"Helyszín",
+    navLabel:"Fő navigáció",navProgram:"Program",navCategories:"Kategóriák",navFees:"Díjak",navLocation:"Helyszínek",
     navCta:"Részvétel megerősítése",menuLabel:"Menü",languageLabel:"Nyelv kiválasztása",languageListLabel:"Nyelv kiválasztása",
     locationImageLabel:"A Temesvári Műszaki Egyetem 4. számú sportcsarnoka",
     eyebrow:"Temesvár, Románia",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -171,7 +176,7 @@ const translations = {
     dayOne:"I. NAP · SZEMINÁRIUM",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"II. NAP · VERSENY",competitionText:"Minden korosztály. Kihon, Kata, Kumite, Yakusoku és Open versenyszámok.",
     viewDisciplines:"Versenyszámok",dayThree:"III. NAP · SZEMINÁRIUM ÉS VIZSGA",
-    finalDayTitle:"Edzés és fokozatvizsga",photoSession:"Csoportfotózás",danExam:"SKIF DAN-vizsga",fromTime:"12:30-tól",
+    finalDayTitle:"Edzés és vizsga",photoSession:"Csoportfotózás",danExam:"SKIF DAN-vizsga",fromTime:"12:30-tól",
     categoriesKicker:"Részvétel minden korosztálynak",categoriesTitle:"Kategóriák és versenyszámok",
     kids:"KIDS",kidsAge:"7 éves korig",juniors:"GYEREKEK / CADET / JUNIOR",
     juniorsAge:"7–17 éves",seniors:"FELNŐTTEK",seniorsAge:"18–39 éves",masters:"MASTERS",mastersAge:"40+ éves",
@@ -189,6 +194,7 @@ const translations = {
     transportTitle:"Közlekedés",transportText:"Szükség esetén ingyenes transzfert biztosítunk a nemzetközi küldöttségek szállása és a versenyhelyszín között.",
     accommodationTitle:"A küldöttségek támogatása",accommodationText:"Segítünk a foglalásban és különleges csomagokat kínálunk. Az ötnél több résztvevős küldöttségek vezetője és egy SKIF Europe által elismert nemzetközi bíró egy ingyenes éjszakát kap reggelivel.",
     locationKicker:"A verseny helyszíne",venueTitle:"Temesvári Politechnikai Egyetem",openMaps:"Megnyitás a Google Térképen",
+    seminarVenueLink:"Technikai szeminárium · Giroc",seminarVenueKicker:"Technikai szeminárium Manabu Murakamival",seminarVenueHall:"Sportcsarnok · Giroc",
     registrationKicker:"Regisztráció",registrationTitle:"Találkozzunk Temesváron.",
     registrationText:"A regisztrációs link megkapásához erősítsd meg részvételed WhatsAppon 2027. február 25-ig.",
     confirmWhatsApp:"Megerősítés WhatsAppon",contactMessage:"Üdvözlöm! Szeretnénk megerősíteni részvételünket a SKIF Romania Open 2027 versenyen.",
@@ -221,7 +227,7 @@ const translations = {
   sl: {
     pageTitle:"SKIF Romania Open 2027 | Temišvar",
     description:"SKIF Romania Open 2027 — Three days. One Way. 2.–4. april, Temišvar.",
-    navLabel:"Glavna navigacija",navProgram:"Program",navCategories:"Kategorije",navFees:"Prijavnine",navLocation:"Lokacija",
+    navLabel:"Glavna navigacija",navProgram:"Program",navCategories:"Kategorije",navFees:"Prijavnine",navLocation:"Lokaciji",
     navCta:"Potrdite udeležbo",menuLabel:"Meni",languageLabel:"Izberite jezik",languageListLabel:"Izberite jezik",
     locationImageLabel:"Športna baza št. 4 Politehniške univerze v Temišvaru",
     eyebrow:"Temišvar, Romunija",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -233,7 +239,7 @@ const translations = {
     dayOne:"1. DAN · SEMINAR",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"2. DAN · TEKMOVANJE",competitionText:"Vse starostne kategorije. Kihon, Kata, Kumite, Yakusoku in odprte discipline.",
     viewDisciplines:"Oglejte si discipline",dayThree:"3. DAN · SEMINAR IN IZPIT",
-    finalDayTitle:"Vadba in napredovanje",photoSession:"Skupinsko fotografiranje",danExam:"Izpit SKIF DAN",fromTime:"od 12.30",
+    finalDayTitle:"Vadba in izpit",photoSession:"Skupinsko fotografiranje",danExam:"Izpit SKIF DAN",fromTime:"od 12.30",
     categoriesKicker:"Sodelovanje za vse starosti",categoriesTitle:"Kategorije in discipline",
     kids:"OTROCI",kidsAge:"do 7 let",juniors:"OTROCI / KADETI / JUNIORJI",
     juniorsAge:"7–17 let",seniors:"ODRASLI",seniorsAge:"18–39 let",masters:"MAJSTRI",mastersAge:"40+ let",
@@ -251,6 +257,7 @@ const translations = {
     transportTitle:"Prevoz",transportText:"Po potrebi je za mednarodne delegacije na voljo brezplačen prevoz med nastanitvijo in prizoriščem tekmovanja.",
     accommodationTitle:"Podpora delegacijam",accommodationText:"Pomagamo pri rezervacijah in posebnih paketih. Delegacije z več kot petimi udeleženci prejmejo brezplačno nočitev z zajtrkom za vodjo delegacije in mednarodnega sodnika, priznanega s strani SKIF Europe.",
     locationKicker:"Lokacija tekmovanja",venueTitle:"Politehniška univerza v Timișoari",openMaps:"Odpri v Google Zemljevidih",
+    seminarVenueLink:"Tehnični seminar · Giroc",seminarVenueKicker:"Tehnični seminar z Manabujem Murakamijem",seminarVenueHall:"Športna dvorana · Giroc",
     registrationKicker:"Registracija",registrationTitle:"Se vidimo v Temišvarju.",
     registrationText:"Za povezavo do spletne registracije potrdite udeležbo prek WhatsAppa do 25. februarja 2027.",
     confirmWhatsApp:"Potrdite prek WhatsAppa",contactMessage:"Pozdravljeni! Želimo potrditi udeležbo na tekmovanju SKIF Romania Open 2027.",
@@ -283,7 +290,7 @@ const translations = {
   sk: {
     pageTitle:"SKIF Romania Open 2027 | Timișoara",
     description:"SKIF Romania Open 2027 — Three days. One Way. 2.–4. apríla, Timișoara.",
-    navLabel:"Hlavná navigácia",navProgram:"Program",navCategories:"Kategórie",navFees:"Poplatky",navLocation:"Miesto",
+    navLabel:"Hlavná navigácia",navProgram:"Program",navCategories:"Kategórie",navFees:"Poplatky",navLocation:"Miesta konania",
     navCta:"Potvrdiť účasť",menuLabel:"Menu",languageLabel:"Vyberte jazyk",languageListLabel:"Vyberte jazyk",
     locationImageLabel:"Športová hala č. 4 Polytechnickej univerzity v Temešvári",
     eyebrow:"Timișoara, Rumunsko",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -295,7 +302,7 @@ const translations = {
     dayOne:"1. DEŇ · SEMINÁR",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"2. DEŇ · SÚŤAŽ",competitionText:"Všetky vekové kategórie. Kihon, Kata, Kumite, Yakusoku a otvorené disciplíny.",
     viewDisciplines:"Zobraziť disciplíny",dayThree:"3. DEŇ · SEMINÁR A SKÚŠKA",
-    finalDayTitle:"Tréning a skúšky",photoSession:"Spoločné fotografovanie",danExam:"Skúška SKIF DAN",fromTime:"od 12:30",
+    finalDayTitle:"Tréning a skúška",photoSession:"Spoločné fotografovanie",danExam:"Skúška SKIF DAN",fromTime:"od 12:30",
     categoriesKicker:"Účasť pre všetky vekové kategórie",categoriesTitle:"Kategórie a disciplíny",
     kids:"DETI",kidsAge:"do 7 rokov",juniors:"DETI / KADETI / JUNIORI",
     juniorsAge:"7–17 rokov",seniors:"SENIORI",seniorsAge:"18–39 rokov",masters:"MAJSTRI",mastersAge:"40+ rokov",
@@ -313,6 +320,7 @@ const translations = {
     transportTitle:"Doprava",transportText:"V prípade potreby je pre medzinárodné delegácie k dispozícii bezplatná doprava medzi ubytovaním a miestom súťaže.",
     accommodationTitle:"Podpora delegácií",accommodationText:"Pomôžeme s rezerváciou a zabezpečíme špeciálne balíky. Delegácie s viac ako piatimi účastníkmi získajú jednu noc s raňajkami zdarma pre vedúceho delegácie a medzinárodného rozhodcu uznaného SKIF Europe.",
     locationKicker:"Miesto súťaže",venueTitle:"Polytechnická univerzita Timișoara",openMaps:"Otvoriť v Google Maps",
+    seminarVenueLink:"Technický seminár · Giroc",seminarVenueKicker:"Technický seminár s Manabuom Murakamim",seminarVenueHall:"Športová hala · Giroc",
     registrationKicker:"Registrácia",registrationTitle:"Vidíme sa v Timișoare.",
     registrationText:"Účasť potvrďte cez WhatsApp do 25. februára 2027 a získajte odkaz na online registráciu.",
     confirmWhatsApp:"Potvrdiť cez WhatsApp",contactMessage:"Dobrý deň! Chceme potvrdiť našu účasť na SKIF Romania Open 2027.",
@@ -345,7 +353,7 @@ const translations = {
   de: {
     pageTitle:"SKIF Romania Open 2027 | Timișoara",
     description:"SKIF Romania Open 2027 — Three days. One Way. 2.–4. April, Timișoara.",
-    navLabel:"Hauptnavigation",navProgram:"Programm",navCategories:"Kategorien",navFees:"Gebühren",navLocation:"Austragungsort",
+    navLabel:"Hauptnavigation",navProgram:"Programm",navCategories:"Kategorien",navFees:"Gebühren",navLocation:"Veranstaltungsorte",
     navCta:"Teilnahme bestätigen",menuLabel:"Menü",languageLabel:"Sprache auswählen",languageListLabel:"Sprache auswählen",
     locationImageLabel:"Sporthalle Nr. 4 der Polytechnischen Universität Timișoara",
     eyebrow:"Timișoara, Rumänien",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -357,7 +365,7 @@ const translations = {
     dayOne:"TAG I · SEMINAR",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"TAG II · WETTKAMPF",competitionText:"Alle Altersklassen. Kihon, Kata, Kumite, Yakusoku und Open-Wettbewerbe.",
     viewDisciplines:"Disziplinen entdecken",dayThree:"TAG III · SEMINAR & PRÜFUNG",
-    finalDayTitle:"Training und Prüfungen",photoSession:"Gruppenfoto",danExam:"SKIF-DAN-Prüfung",fromTime:"ab 12:30",
+    finalDayTitle:"Training und Prüfung",photoSession:"Gruppenfoto",danExam:"SKIF-DAN-Prüfung",fromTime:"ab 12:30",
     categoriesKicker:"Teilnahme für jedes Alter",categoriesTitle:"Kategorien & Disziplinen",
     kids:"KINDER",kidsAge:"bis 7 Jahre",juniors:"KINDER / KADETTEN / JUNIOREN",
     juniorsAge:"7–17 Jahre",seniors:"SENIOREN",seniorsAge:"18–39 Jahre",masters:"MASTERS",mastersAge:"40+ Jahre",
@@ -375,6 +383,7 @@ const translations = {
     transportTitle:"Transport",transportText:"Für internationale Delegationen wird bei Bedarf ein kostenloser Transfer zwischen Unterkunft und Wettkampfstätte angeboten.",
     accommodationTitle:"Unterstützung für Delegationen",accommodationText:"Wir unterstützen bei Buchungen und vermitteln Sonderpakete. Delegationen mit mehr als fünf Teilnehmenden erhalten eine kostenlose Übernachtung mit Frühstück für den Delegationsleiter und einen von SKIF Europe anerkannten internationalen Kampfrichter.",
     locationKicker:"Wettkampfort",venueTitle:"Polytechnische Universität Timișoara",openMaps:"In Google Maps öffnen",
+    seminarVenueLink:"Technikseminar · Giroc",seminarVenueKicker:"Technikseminar mit Manabu Murakami",seminarVenueHall:"Sporthalle · Giroc",
     registrationKicker:"Anmeldung",registrationTitle:"Wir sehen uns in Timișoara.",
     registrationText:"Bestätigen Sie Ihre Teilnahme bis zum 25. Februar 2027 per WhatsApp, um den Link zur Online-Anmeldung zu erhalten.",
     confirmWhatsApp:"Über WhatsApp bestätigen",contactMessage:"Guten Tag! Wir möchten unsere Teilnahme am SKIF Romania Open 2027 bestätigen.",
@@ -407,7 +416,7 @@ const translations = {
   fr: {
     pageTitle:"SKIF Romania Open 2027 | Timișoara",
     description:"SKIF Romania Open 2027 — Three days. One Way. Du 2 au 4 avril, Timișoara.",
-    navLabel:"Navigation principale",navProgram:"Programme",navCategories:"Catégories",navFees:"Tarifs",navLocation:"Lieu",
+    navLabel:"Navigation principale",navProgram:"Programme",navCategories:"Catégories",navFees:"Tarifs",navLocation:"Lieux",
     navCta:"Confirmer la participation",menuLabel:"Menu",languageLabel:"Choisir la langue",languageListLabel:"Choisir la langue",
     locationImageLabel:"Complexe sportif nº 4 de l’Université Polytechnique de Timișoara",
     eyebrow:"Timișoara, Roumanie",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
@@ -419,7 +428,7 @@ const translations = {
     dayOne:"JOUR I · SÉMINAIRE",seminarTitle:"Shuseki Shihan Manabu Murakami",
     dayTwo:"JOUR II · COMPÉTITION",competitionText:"Toutes les catégories d’âge. Kihon, Kata, Kumite, Yakusoku et épreuves Open.",
     viewDisciplines:"Voir les disciplines",dayThree:"JOUR III · SÉMINAIRE & EXAMEN",
-    finalDayTitle:"Entraînement et examens",photoSession:"Photo de groupe",danExam:"Examen SKIF DAN",fromTime:"à partir de 12 h 30",
+    finalDayTitle:"Entraînement et examen",photoSession:"Photo de groupe",danExam:"Examen SKIF DAN",fromTime:"à partir de 12 h 30",
     categoriesKicker:"Participation à tout âge",categoriesTitle:"Catégories & disciplines",
     kids:"ENFANTS",kidsAge:"jusqu’à 7 ans",juniors:"ENFANTS / CADETS / JUNIORS",
     juniorsAge:"7 – 17 ans",seniors:"SENIORS",seniorsAge:"18 – 39 ans",masters:"MAÎTRES",mastersAge:"40 ans et plus",
@@ -437,6 +446,7 @@ const translations = {
     transportTitle:"Transport",transportText:"Un transport gratuit est disponible pour les délégations internationales, si nécessaire, entre l’hébergement et le lieu de compétition.",
     accommodationTitle:"Aide aux délégations",accommodationText:"Nous aidons à réserver et proposons des forfaits spéciaux. Les délégations de plus de cinq participants bénéficient d’une nuit gratuite avec petit-déjeuner pour le chef de délégation et un arbitre international reconnu par SKIF Europe.",
     locationKicker:"Lieu de la compétition",venueTitle:"Université Polytechnique de Timișoara",openMaps:"Ouvrir dans Google Maps",
+    seminarVenueLink:"Stage technique · Giroc",seminarVenueKicker:"Stage technique avec Manabu Murakami",seminarVenueHall:"Salle de sport · Giroc",
     registrationKicker:"Inscription",registrationTitle:"Rendez-vous à Timișoara.",
     registrationText:"Confirmez votre participation sur WhatsApp avant le 25 février 2027 pour recevoir le lien d’inscription en ligne.",
     confirmWhatsApp:"Confirmer sur WhatsApp",contactMessage:"Bonjour ! Nous souhaitons confirmer notre participation au SKIF Romania Open 2027.",
@@ -468,12 +478,15 @@ const translations = {
   }
 };
 
-function setLanguage(lang) {
-  const dictionary = translations[lang] || translations.ro;
+function setLanguage(option) {
+  const lang = option.dataset.lang;
+  const baseLanguage = lang.split("-")[0];
+  const dictionary = translations[baseLanguage];
   document.documentElement.lang = lang;
   document.title = dictionary.pageTitle;
   document.querySelector('meta[name="description"]').content = dictionary.description;
-  languageCode.textContent = lang.toUpperCase();
+  languageCode.textContent = baseLanguage.toUpperCase();
+  languageFlag.src = option.querySelector(".language-flag").src;
   clockTime.textContent = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, {
     dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Bucharest"
   }).format(seminarStart);
@@ -489,8 +502,8 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-i18n-title]").forEach((element) => {
     element.title = dictionary[element.dataset.i18nTitle];
   });
-  document.querySelectorAll("[data-lang]").forEach((option) => {
-    option.setAttribute("aria-selected", String(option.dataset.lang === lang));
+  languageOptions.forEach((languageOption) => {
+    languageOption.setAttribute("aria-selected", String(languageOption === option));
   });
   contactLinks.forEach((link) => {
     const url = new URL(link.href);
@@ -498,7 +511,7 @@ function setLanguage(lang) {
     link.href = url;
   });
   const stayMapUrl = new URL(stayMap.src);
-  stayMapUrl.searchParams.set("currency", stayCurrencyByLanguage[lang]);
+  stayMapUrl.searchParams.set("currency", stayCurrencyByLanguage[baseLanguage] || "EUR");
   if (expandStayListOnLoad) stayMapUrl.searchParams.set("listviewexpand", "true");
   if (stayMap.src !== stayMapUrl.href) stayMap.src = stayMapUrl.href;
   try { localStorage.setItem("skif-language", lang); } catch (_) {}
@@ -508,11 +521,21 @@ languageButton?.addEventListener("click", () => {
   const isOpen = languageButton.getAttribute("aria-expanded") === "true";
   languageButton.setAttribute("aria-expanded", String(!isOpen));
   languageMenu.classList.toggle("open", !isOpen);
+  if (!isOpen) languageMenu.querySelector('[aria-selected="true"]')?.focus();
 });
 
-document.querySelectorAll("[data-lang]").forEach((option) => {
+languageMenu.addEventListener("keydown", (event) => {
+  const index = languageOptions.indexOf(document.activeElement);
+  const last = languageOptions.length - 1;
+  const destinations = { ArrowDown: Math.min(last, index + 1), ArrowUp: Math.max(0, index - 1), Home: 0, End: last };
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  languageOptions[destinations[event.key]].focus();
+});
+
+languageOptions.forEach((option) => {
   option.addEventListener("click", () => {
-    setLanguage(option.dataset.lang);
+    setLanguage(option);
     closeLanguageMenu();
     languageButton.focus();
   });
@@ -537,7 +560,10 @@ document.addEventListener("keydown", (event) => {
 
 let selectedLanguage = "ro";
 try { selectedLanguage = localStorage.getItem("skif-language") || "ro"; } catch (_) {}
-setLanguage(translations[selectedLanguage] ? selectedLanguage : "ro");
+const selectedOption = languageOptions.find((option) => option.dataset.lang === selectedLanguage);
+const savedBaseLanguage = selectedLanguage.split("-")[0];
+const equivalentOption = languageOptions.find((option) => option.dataset.lang.split("-")[0] === savedBaseLanguage);
+setLanguage(selectedOption || equivalentOption || languageOptions[0]);
 
 function updateCountdown() {
   const now = Date.now();
@@ -545,7 +571,7 @@ function updateCountdown() {
   const labelKey = remaining > 0 ? "untilSeminar" : "firstSeminar";
   if (clockLabel.dataset.i18n !== labelKey) {
     clockLabel.dataset.i18n = labelKey;
-    clockLabel.textContent = translations[document.documentElement.lang][labelKey];
+    clockLabel.textContent = translations[document.documentElement.lang.split("-")[0]][labelKey];
   }
   clockValues.hidden = remaining <= 0;
   if (clockValues.hidden) return;

@@ -24,23 +24,30 @@
           <a href="#categories" data-i18n="navCategories">Categorii</a>
           <a href="#fees" data-i18n="navFees">Taxe</a>
           <a href="#services" data-i18n="navAccommodation">Cazare</a>
-          <a href="#location" data-i18n="navLocation">Locație</a>
+          <a href="#location" data-i18n="navLocation">Locații</a>
           <a class="nav-mobile-cta" href="#registration" data-i18n="navCta">Confirmă participarea</a>
         </div>
         <div class="nav-actions">
           <div class="language-switcher">
-            <button class="language-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language" data-i18n-aria="languageLabel">
+            <button class="language-button" type="button" aria-haspopup="listbox" aria-controls="language-menu" aria-expanded="false" aria-label="Selectează limba" data-i18n-aria="languageLabel">
+              <img class="language-flag" src="assets/flags/ro.png" width="20" height="14" alt="" />
               <span class="language-code">RO</span>
               <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
             </button>
-            <div class="language-menu" role="listbox" aria-label="Selectează limba" data-i18n-aria="languageListLabel">
-              <button type="button" role="option" data-lang="ro" aria-selected="true">Română</button>
-              <button type="button" role="option" data-lang="en" aria-selected="false">English</button>
-              <button type="button" role="option" data-lang="hu" aria-selected="false">Magyar</button>
-              <button type="button" role="option" data-lang="sl" aria-selected="false">Slovenščina</button>
-              <button type="button" role="option" data-lang="sk" aria-selected="false">Slovenčina</button>
-              <button type="button" role="option" data-lang="de" aria-selected="false">Deutsch</button>
-              <button type="button" role="option" data-lang="fr" aria-selected="false">Français</button>
+            <div class="language-menu" id="language-menu" role="listbox" aria-label="Selectează limba" data-i18n-aria="languageListLabel">
+              <button type="button" role="option" data-lang="ro" lang="ro" aria-selected="true"><img class="language-flag" src="assets/flags/ro.png" width="20" height="14" alt="" />Română</button>
+              <button type="button" role="option" data-lang="en" lang="en" aria-selected="false"><img class="language-flag" src="assets/flags/gb.png" width="20" height="14" alt="" />English</button>
+              <button type="button" role="option" data-lang="sl" lang="sl" aria-selected="false"><img class="language-flag" src="assets/flags/si.png" width="20" height="14" alt="" />Slovenščina</button>
+              <button type="button" role="option" data-lang="cs" lang="cs" aria-selected="false"><img class="language-flag" src="assets/flags/cz.png" width="20" height="14" alt="" />Čeština</button>
+              <button type="button" role="option" data-lang="hu" lang="hu" aria-selected="false"><img class="language-flag" src="assets/flags/hu.png" width="20" height="14" alt="" />Magyar</button>
+              <button type="button" role="option" data-lang="it" lang="it" aria-selected="false"><img class="language-flag" src="assets/flags/it.png" width="20" height="14" alt="" />Italiano</button>
+              <button type="button" role="option" data-lang="fr-CH" lang="fr-CH" aria-selected="false"><img class="language-flag" src="assets/flags/ch.png" width="20" height="14" alt="" />Français (Suisse)</button>
+              <button type="button" role="option" data-lang="uk" lang="uk" aria-selected="false"><img class="language-flag" src="assets/flags/ua.png" width="20" height="14" alt="" />Українська</button>
+              <button type="button" role="option" data-lang="el" lang="el" aria-selected="false"><img class="language-flag" src="assets/flags/gr.png" width="20" height="14" alt="" />Ελληνικά</button>
+              <button type="button" role="option" data-lang="de-AT" lang="de-AT" aria-selected="false"><img class="language-flag" src="assets/flags/at.png" width="20" height="14" alt="" />Deutsch (Österreich)</button>
+              <button type="button" role="option" data-lang="da" lang="da" aria-selected="false"><img class="language-flag" src="assets/flags/dk.png" width="20" height="14" alt="" />Dansk</button>
+              <button type="button" role="option" data-lang="nl-BE" lang="nl-BE" aria-selected="false"><img class="language-flag" src="assets/flags/be.png" width="20" height="14" alt="" />Nederlands (België)</button>
+              <button type="button" role="option" data-lang="sk" lang="sk" aria-selected="false"><img class="language-flag" src="assets/flags/sk.png" width="20" height="14" alt="" />Slovenčina</button>
             </div>
           </div>
           <a class="nav-cta" href="#registration" data-i18n="navCta">Confirmă participarea</a>
@@ -51,10 +58,7 @@
     <main id="content" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content shell">
-        <div class="hero-art">
-          <img class="hero-poster" src="assets/afis-portret.jpg" width="1080" height="1432" fetchpriority="high" alt="Manabu Murakami · SKIF Romania Open 2027" />
-          <img class="hero-poster-edge" src="assets/afis-contur-dreapta.jpg" width="78" height="180" alt="" />
-        </div>
+        <img class="hero-poster" src="assets/afis-2027.webp" width="864" height="1146" fetchpriority="high" alt="Manabu Murakami · SKIF Romania Open 2027" />
         <div class="countdown">
           <div class="countdown-heading">
             <span id="clock-label" data-i18n="firstSeminar">Primul seminar</span>
@@ -100,6 +104,7 @@
               <div class="program-info">
                 <p class="card-label" data-i18n="dayOne">ZIUA I · SEMINAR</p>
                 <h3 data-i18n="seminarTitle">Shuseki Shihan Manabu Murakami</h3>
+                <a class="program-venue" href="#seminar-location" data-i18n="seminarVenueLink">Stagiu tehnic · Giroc</a>
                 <ul>
                   <li><b>10 kyu – 4 kyu</b><span>17:00 – 18:00</span></li>
                   <li><b>3 kyu – DAN</b><span>18:15 – 19:45</span></li>
@@ -119,7 +124,8 @@
               <div class="program-date"><span>04</span><b data-i18n="aprilShort">APR</b></div>
               <div class="program-info">
                 <p class="card-label" data-i18n="dayThree">ZIUA III · SEMINAR &amp; EXAMEN</p>
-                <h3 data-i18n="finalDayTitle">Antrenament și promovări</h3>
+                <h3 data-i18n="finalDayTitle">Antrenament și examen</h3>
+                <a class="program-venue" href="#seminar-location" data-i18n="seminarVenueLink">Stagiu tehnic · Giroc</a>
                 <ul>
                   <li><b>10 kyu – 4 kyu</b><span>09:00 – 10:00</span></li>
                   <li><b data-i18n="photoSession">Ședință foto</b><span>10:00 – 10:30</span></li>
@@ -305,6 +311,17 @@
         </div>
       </section>
 
+      <section class="seminar-location" id="seminar-location" aria-labelledby="seminar-location-title">
+        <div class="shell seminar-location-content">
+          <div>
+            <p class="kicker" data-i18n="seminarVenueKicker">Stagiu tehnic cu Manabu Murakami</p>
+            <h2 id="seminar-location-title">Liceul Teoretic „David Voniga”</h2>
+            <p class="venue-address" data-i18n="seminarVenueHall">Sala de sport · Giroc</p>
+          </div>
+          <a class="button button-primary" href="https://maps.app.goo.gl/x8pXHRwQH6a71yaD7" target="_blank" rel="noreferrer" aria-describedby="seminar-location-title" data-i18n="openMaps">Deschide în Google Maps</a>
+        </div>
+      </section>
+
       <section class="registration-section" id="registration">
         <div class="shell registration-grid">
           <div><p class="kicker" data-i18n="registrationKicker">Înregistrare</p><h2 data-i18n="registrationTitle">Ne vedem la Timișoara.</h2></div>
@@ -318,6 +335,7 @@
     </main>
 
     <footer><div class="shell footer-grid"><span>SKIF ROMANIA OPEN 2027</span><b>ONE SPIRIT / ONE SHOTOKAN</b><span>© 2027</span></div></footer>
+    <script src="additional-translations.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
