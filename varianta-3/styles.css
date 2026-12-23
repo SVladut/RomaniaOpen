@@ -258,7 +258,7 @@ button { font: inherit; }
 .countdown-values div:first-child { border: 0; }
 .countdown-values b { font-size: clamp(25px, 3.2vw, 40px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.05em; }
 .countdown-values div:last-child b { color: var(--gold); }
-.countdown-values span { color: var(--on-dark); font-size: 10px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; }
+.countdown-values span { color: var(--on-dark); font-size: clamp(9px, 2.6vw, 10px); font-weight: 650; letter-spacing: .03em; text-transform: uppercase; overflow-wrap: anywhere; }
 
 .date-band { background: var(--red); color: white; }
 .date-band-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; }
@@ -441,35 +441,56 @@ footer { padding: 21px 0; color: white; background: var(--hero-ink); }
   .hero-partner { padding-top: 0; }
 }
 
+@media (max-width: 680px), (max-width: 1040px) and (max-height: 540px) {
+  .hero-copy { text-align: center; }
+  .hero .eyebrow { justify-content: center; margin-bottom: 8px; }
+  .hero h1 { font-size: min(7.85cqi, 40px); line-height: 1.1; }
+  .hero h1 span, .hero h1 strong { display: inline-block; }
+  .hero h1 strong { margin: 0 0 0 .23em; font-size: 1.13em; }
+  .hero .motto { margin-block: 8px; }
+  .hero-intro { margin-inline: auto; font-size: 14px; line-height: 1.45; text-wrap: balance; }
+  .hero-actions { justify-content: center; margin-top: 14px; }
+}
+
 @media (max-width: 680px) {
+  :root { --nav-height: 60px; }
   .nav { gap: 8px; }
   .brand { gap: 7px; font-size: 11px; }
   .brand-logo { width: 39px; height: 39px; }
-  .nav-actions { gap: 6px; }
+  .nav-actions { margin-left: auto; gap: 4px; }
+  .nav-toggle, .sound-toggle { border-color: transparent; padding: 0; }
+  .nav-toggle { order: 1; margin-left: 0; }
+  .language-menu { right: -44px; }
   .nav-cta { display: none; }
   .nav-links .nav-mobile-cta { display: flex; color: var(--gold); border-bottom: 0; }
+  .hero { background: radial-gradient(ellipse at 50% 20%, #282631, transparent 55%), var(--hero-ink); }
   .hero-content {
-    width: min(480px, calc(100% - var(--gutter) * 2));
-    grid-template-areas: "art emblems" "partner partner" "copy copy" "clock clock";
-    grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr);
+    width: min(500px, calc(100% - var(--gutter) * 2));
+    grid-template-areas:
+      "art art art"
+      "skif partner giroc"
+      "copy copy copy"
+      "clock clock clock";
+    grid-template-columns: 22% minmax(0, 1fr) 22%;
     grid-template-rows: auto;
     justify-items: center;
-    gap: 12px 10px;
-    padding-block: 10px 24px;
+    gap: 10px 4px;
+    padding-block: 6px 20px;
   }
-  .hero-poster { --poster-height: clamp(205px, 37svh, 360px); }
-  .hero-emblems { display: grid; width: 100%; gap: clamp(10px, 3svh, 24px); }
-  .hero-emblems .hero-emblem { grid-area: auto; justify-self: center; }
-  .hero-emblem { width: min(100%, 114px); }
-  .hero-partner { font-size: 14px; max-width: 400px; }
-  .hero-copy { width: 100%; }
-  .hero h1 { font-size: min(13.5cqi, 63px); }
-  .hero h1 strong { margin-top: 3px; }
-  .hero-actions { margin-top: 16px; }
-  .eyebrow { margin-bottom: 12px; }
-  .motto { margin: 15px 0 8px; }
+  .hero-poster { --poster-height: clamp(185px, min(46svh, 100svh - 398px), 445px); }
+  .hero-emblem { width: min(100%, 12svh); }
+  .hero-partner { font-size: clamp(12px, 3.2vw, 14px); line-height: 1.35; }
+  .hero-partner strong { margin-bottom: 4px; font-size: clamp(14px, 4.2vw, 21px); }
+  .hero-copy {
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid #ffffff30;
+  }
+  .eyebrow { gap: 9px; font-size: 10px; }
+  .motto { font-size: 10px; }
+  .countdown { width: 100%; margin-top: 8px; }
   .date-band-grid { width: 100%; }
-  .date-band-grid > div { min-height: 90px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 8px var(--gutter); }
+  .date-band-grid > div { min-height: 90px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 10px clamp(8px, 3vw, 16px); overflow-wrap: anywhere; }
   .date-band-grid > div:first-child { border-inline-start: 0; }
   .date-band-grid > div:last-child { border-inline-end: 0; }
   .date-band-grid small { font-size: 8px; }
@@ -503,6 +524,26 @@ footer { padding: 21px 0; color: white; background: var(--hero-ink); }
   .brand-logo { width: 34px; height: 34px; }
   .nav-toggle, .sound-toggle { width: 38px; }
   .language-button { min-width: 63px; padding-inline: 5px; gap: 4px; }
+  .extras-grid { grid-template-columns: 1fr; }
+  .hero-content { row-gap: 8px; }
+  .hero-copy { padding-top: 10px; }
+  .hero-actions { margin-top: 10px; }
+  .hero-actions .button { padding-inline: 4px; }
+}
+
+@media (min-width: 560px) and (max-width: 1040px) and (max-height: 540px) {
+  .hero-content {
+    width: calc(100% - var(--gutter) * 2);
+    grid-template-areas: "art art copy copy" "skif partner partner giroc" "clock clock clock clock";
+    grid-template-columns: 1fr 1.6fr 2.6fr 1fr;
+    grid-template-rows: auto;
+    gap: 14px;
+    padding-block: 12px 20px;
+  }
+  .hero-poster { --poster-height: clamp(220px, 100svh - 94px, 360px); }
+  .hero-copy { align-self: center; padding: 0; border: 0; }
+  .hero-emblem { width: min(100%, 96px); }
+  .hero .countdown { justify-self: center; width: min(100%, 440px); margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
