@@ -138,7 +138,13 @@ button { font: inherit; }
 .hero-intro { max-width: 410px; margin: 0; color: var(--on-dark); font-size: clamp(15px, 1.4vw, 17px); line-height: 1.65; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
 .hero-partner { display: flex; align-items: center; gap: 12px; width: fit-content; margin-top: 20px; padding-top: 14px; border-top: 1px solid #ffffff33; }
-.hero-partner img { width: 54px; height: auto; flex: none; border-radius: 50%; }
+.hero-partner img {
+  width: 54px;
+  height: auto;
+  flex: none;
+  /* Follow the badge outline to hide the JPEG's checkerboard. */
+  clip-path: ellipse(46.5% 47.05% at 48.65% 48.5%);
+}
 .hero-partner p { margin: 0; color: var(--on-dark); font-size: 13px; line-height: 1.4; }
 .hero-partner strong { display: block; margin-bottom: 3px; color: white; font-size: 14px; }
 
@@ -242,10 +248,12 @@ button { font: inherit; }
 .fees-grid .fee-amount { color: #ffd487; text-align: right; }
 
 .fees-extras { margin-top: 32px; }
-.extras-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.extras-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .extras-grid article { padding: clamp(12px, 2vw, 22px); border: 1px solid var(--line); background: var(--paper); }
 .extras-grid h4 { margin: 0 0 12px; font-size: 11px; line-height: 1.4; letter-spacing: .05em; overflow-wrap: anywhere; }
 .fee-note { margin: 7px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.merch-card { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: center; gap: clamp(12px, 2vw, 22px); }
+.merch-card img { display: block; width: 100%; height: auto; }
 .extras-grid .seminar-fee { border-color: #dec38a; background: #ffefd2; }
 .seminar-fee dl > div + div { margin-top: 7px; padding-top: 7px; border-top: 1px solid #dec38a; }
 .seminar-fee dt { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
@@ -320,7 +328,7 @@ footer { padding: 21px 0; color: white; background: var(--hero-ink); }
   .hero-actions .button { padding-inline: 12px; }
   .program-card { padding: 16px; }
   .program-info h3 { font-size: 23px; }
-  .category-grid, .extras-grid, .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-grid, .offers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .category-grid article:nth-child(odd) { border-inline-start: 0; }
   .category-grid article:last-child { border-inline-end: 0; }
   .category-grid article:nth-child(n + 3) { border-top: 1px solid #ffffff33; }
@@ -356,6 +364,7 @@ footer { padding: 21px 0; color: white; background: var(--hero-ink); }
   .category-grid article { padding: 18px 12px; }
   .category-grid article:nth-child(odd) { padding-inline-start: 0; }
   .fees-columns { grid-template-columns: 1fr; gap: 0; }
+  .merch-card { grid-column: 1 / -1; grid-template-columns: minmax(0, min(42%, 200px)) minmax(0, 1fr); }
   .location-image { min-height: clamp(220px, 62vw, 380px); }
   .location-copy { padding: 34px var(--gutter) 42px; }
 }
