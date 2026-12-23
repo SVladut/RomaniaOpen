@@ -8,7 +8,8 @@ const languageOptions = [...languageMenu.querySelectorAll("[data-lang]")];
 const contactLinks = document.querySelectorAll("[data-contact]");
 const stayMap = document.querySelector(".stay-map iframe");
 const expandStayListOnLoad = !window.matchMedia("(max-width: 680px), (hover: none) and (pointer: coarse)").matches;
-const stayCurrencyByLanguage = { ro: "RON", hu: "HUF" };
+const stayRates = document.querySelectorAll(".offer-card dd data");
+const ronPerEuro = 5.3490; // ECB reference rate, 2026-12-22
 const clockTime = document.querySelector(".countdown time");
 const seminarStart = new Date(clockTime.dateTime);
 const clockLabel = document.getElementById("clock-label");
@@ -526,8 +527,15 @@ function setLanguage(option) {
     url.searchParams.set("text", dictionary[link.dataset.contact]);
     link.href = url;
   });
+  const currency = baseLanguage === "ro" ? "RON" : "EUR";
+  const euroFormat = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 });
+  stayRates.forEach((rate) => {
+    const roundedEuros = Math.round((Number(rate.value) / ronPerEuro) * 2) / 2;
+    rate.textContent = currency === "RON" ? rate.value : `≈ ${euroFormat.format(roundedEuros)}`;
+    rate.nextElementSibling.textContent = currency;
+  });
   const stayMapUrl = new URL(stayMap.src);
-  stayMapUrl.searchParams.set("currency", stayCurrencyByLanguage[baseLanguage] || "EUR");
+  stayMapUrl.searchParams.set("currency", currency);
   if (expandStayListOnLoad) stayMapUrl.searchParams.set("listviewexpand", "true");
   if (stayMap.src !== stayMapUrl.href) stayMap.src = stayMapUrl.href;
   try { localStorage.setItem("skif-language", lang); } catch (_) {}
