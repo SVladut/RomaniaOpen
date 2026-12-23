@@ -14,6 +14,8 @@ const seminarStart = new Date(clockTime.dateTime);
 const clockLabel = document.getElementById("clock-label");
 const clockValues = document.querySelector(".countdown-values");
 const clockDigits = clockValues.querySelectorAll("[data-unit]");
+const soundToggle = document.querySelector(".sound-toggle");
+const pageAudio = document.getElementById("page-audio");
 
 toggle?.addEventListener("click", () => {
   const isOpen = toggle.getAttribute("aria-expanded") === "true";
@@ -44,6 +46,7 @@ const translations = {
     eyebrow:"Timișoara, România",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Se reunesc generații, națiuni și tradiții într-o sărbătoare internațională a karate-ului Shotokan.",
     heroPartnerRole:"Partener principal și coorganizator al evenimentului",
+    soundLabel:"Sunet",
     heroPrimary:"Descoperă evenimentul",heroPdf:"Deschide invitația PDF",april:"APRILIE",
     untilSeminar:"Până la primul seminar",firstSeminar:"Primul seminar",days:"Zile",hours:"Ore",minutes:"Minute",seconds:"Secunde",
     aprilYear:"APRILIE 2027",internationalSeminar:"Seminar internațional",seminarExams:"Seminar & examene DAN",
@@ -108,6 +111,7 @@ const translations = {
     eyebrow:"Timișoara, Romania",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Generations, nations and traditions unite in an international celebration of Shotokan karate.",
     heroPartnerRole:"Main partner and co-organizer of the event",
+    soundLabel:"Sound",
     heroPrimary:"Discover the event",heroPdf:"Open PDF invitation",april:"APRIL",
     untilSeminar:"Until the first seminar",firstSeminar:"First seminar",days:"Days",hours:"Hours",minutes:"Minutes",seconds:"Seconds",
     aprilYear:"APRIL 2027",internationalSeminar:"International seminar",seminarExams:"Seminar & DAN examinations",
@@ -172,6 +176,7 @@ const translations = {
     eyebrow:"Temesvár, Románia",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Nemzedékek, nemzetek és hagyományok találkoznak a Shotokan karate nemzetközi ünnepén.",
     heroPartnerRole:"A rendezvény fő partnere és társszervezője",
+    soundLabel:"Hang",
     heroPrimary:"Ismerd meg az eseményt",heroPdf:"PDF-meghívó megnyitása",april:"ÁPRILIS",
     untilSeminar:"Az első szemináriumig",firstSeminar:"Első szeminárium",days:"Nap",hours:"Óra",minutes:"Perc",seconds:"Másodperc",
     aprilYear:"2027. ÁPRILIS",internationalSeminar:"Nemzetközi szeminárium",seminarExams:"Szeminárium és DAN-vizsgák",
@@ -236,6 +241,7 @@ const translations = {
     eyebrow:"Temišvar, Romunija",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Generacije, narodi in tradicije se združijo na mednarodnem prazniku karateja Shotokan.",
     heroPartnerRole:"Glavni partner in soorganizator dogodka",
+    soundLabel:"Zvok",
     heroPrimary:"Odkrijte dogodek",heroPdf:"Odpri povabilo PDF",april:"APRIL",
     untilSeminar:"Do prvega seminarja",firstSeminar:"Prvi seminar",days:"Dnevi",hours:"Ure",minutes:"Minute",seconds:"Sekunde",
     aprilYear:"APRIL 2027",internationalSeminar:"Mednarodni seminar",seminarExams:"Seminar in izpiti DAN",
@@ -300,6 +306,7 @@ const translations = {
     eyebrow:"Timișoara, Rumunsko",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Generácie, národy a tradície sa stretávajú na medzinárodnej oslave karate Shotokan.",
     heroPartnerRole:"Hlavný partner a spoluorganizátor podujatia",
+    soundLabel:"Zvuk",
     heroPrimary:"Objavte podujatie",heroPdf:"Otvoriť pozvánku PDF",april:"APRÍL",
     untilSeminar:"Do prvého seminára",firstSeminar:"Prvý seminár",days:"Dni",hours:"Hodiny",minutes:"Minúty",seconds:"Sekundy",
     aprilYear:"APRÍL 2027",internationalSeminar:"Medzinárodný seminár",seminarExams:"Seminár a skúšky DAN",
@@ -364,6 +371,7 @@ const translations = {
     eyebrow:"Timișoara, Rumänien",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Generationen, Nationen und Traditionen vereinen sich zu einem internationalen Fest des Shotokan-Karate.",
     heroPartnerRole:"Hauptpartner und Mitveranstalter des Events",
+    soundLabel:"Ton",
     heroPrimary:"Veranstaltung entdecken",heroPdf:"PDF-Einladung öffnen",april:"APRIL",
     untilSeminar:"Bis zum ersten Seminar",firstSeminar:"Erstes Seminar",days:"Tage",hours:"Stunden",minutes:"Minuten",seconds:"Sekunden",
     aprilYear:"APRIL 2027",internationalSeminar:"Internationales Seminar",seminarExams:"Seminar & DAN-Prüfungen",
@@ -428,6 +436,7 @@ const translations = {
     eyebrow:"Timișoara, Roumanie",heroTitleTop:"Three days.",heroTitleBottom:"One Way.",
     heroIntro:"Générations, nations et traditions se réunissent pour célébrer le karaté Shotokan à l’international.",
     heroPartnerRole:"Partenaire principal et coorganisateur de l’événement",
+    soundLabel:"Son",
     heroPrimary:"Découvrir l’événement",heroPdf:"Ouvrir l’invitation PDF",april:"AVRIL",
     untilSeminar:"Avant le premier stage",firstSeminar:"Premier stage",days:"Jours",hours:"Heures",minutes:"Minutes",seconds:"Secondes",
     aprilYear:"AVRIL 2027",internationalSeminar:"Séminaire international",seminarExams:"Séminaire & examens DAN",
@@ -597,3 +606,35 @@ function updateCountdown() {
 }
 
 updateCountdown();
+
+function updateSoundToggle() {
+  soundToggle.setAttribute("aria-pressed", String(!pageAudio.paused && !pageAudio.ended));
+}
+
+for (const event of ["play", "playing", "pause", "ended", "error"]) {
+  pageAudio.addEventListener(event, updateSoundToggle);
+}
+
+function playOnFirstClick(event) {
+  if (!event.isTrusted) return;
+  document.removeEventListener("click", playOnFirstClick, true);
+  if (!soundToggle.contains(event.target) && pageAudio.paused) {
+    pageAudio.play().catch(updateSoundToggle);
+  }
+}
+
+soundToggle.addEventListener("click", () => {
+  if (pageAudio.paused || pageAudio.ended) {
+    pageAudio.play().catch(updateSoundToggle);
+  } else {
+    pageAudio.pause();
+  }
+});
+
+soundToggle.hidden = false;
+pageAudio.play().catch((error) => {
+  updateSoundToggle();
+  if (error.name === "NotAllowedError") {
+    document.addEventListener("click", playOnFirstClick, true);
+  }
+});

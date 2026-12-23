@@ -12,6 +12,7 @@ const types = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".webp": "image/webp",
+  ".mp3": "audio/mpeg",
   ".pdf": "application/pdf",
   ".svg": "image/svg+xml"
 };

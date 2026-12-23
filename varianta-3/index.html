@@ -28,6 +28,9 @@
           <a class="nav-mobile-cta" href="#registration" data-i18n="navCta">Confirmă participarea</a>
         </div>
         <div class="nav-actions">
+          <button class="sound-toggle" type="button" aria-label="Sunet" data-i18n-aria="soundLabel" aria-pressed="false" aria-controls="page-audio" hidden>
+            <span class="sound-icon" aria-hidden="true"></span>
+          </button>
           <div class="language-switcher">
             <button class="language-button" type="button" aria-haspopup="listbox" aria-controls="language-menu" aria-expanded="false" aria-label="Selectează limba" data-i18n-aria="languageLabel">
               <img class="language-flag" src="assets/flags/ro.png" width="20" height="14" alt="" />
@@ -54,11 +57,24 @@
         </div>
       </nav>
     </header>
+    <audio id="page-audio" src="assets/audio.mp3" preload="none"></audio>
 
     <main id="content" tabindex="-1">
       <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content shell">
         <img class="hero-poster" src="assets/afis-2027.webp" width="864" height="1146" fetchpriority="high" alt="Manabu Murakami · SKIF Romania Open 2027" />
+        <div class="hero-emblems">
+          <div class="hero-emblem">
+            <img src="assets/skif-hero.webp" width="480" height="480" alt="SKIF România" />
+          </div>
+          <div class="hero-emblem">
+            <img class="giroc-logo" src="assets/cs-giroc-chisoda.webp" width="216" height="216" alt="CS Giroc Chișoda" />
+          </div>
+        </div>
+        <p class="hero-partner">
+          <strong>CS GIROC CHIȘODA</strong>
+          <span data-i18n="heroPartnerRole">Partener principal și coorganizator al evenimentului</span>
+        </p>
         <div class="countdown">
           <div class="countdown-heading">
             <span id="clock-label" data-i18n="firstSeminar">Primul seminar</span>
@@ -79,10 +95,6 @@
           <div class="hero-actions">
             <a class="button button-primary" href="#program" data-i18n="heroPrimary">Descoperă evenimentul</a>
             <a class="button button-ghost" href="assets/SKIF_ROMANIA_OPEN_2027_invitation.pdf" target="_blank" rel="noreferrer" data-i18n="heroPdf">Deschide invitația PDF</a>
-          </div>
-          <div class="hero-partner">
-            <img src="assets/cs-giroc-chisoda.webp" width="216" height="216" alt="" />
-            <p><strong>CS GIROC CHIȘODA</strong><span data-i18n="heroPartnerRole">Partener principal și coorganizator al evenimentului</span></p>
           </div>
         </div>
       </div>
